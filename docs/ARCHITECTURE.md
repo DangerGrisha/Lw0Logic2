@@ -45,7 +45,7 @@ On enable:
 ### 1) Join/wait
 - Join event sends player to lobby (`world`).
 - Server selection GUI click sets state to `WAITING` and teleports player to map world.
-- Queue starts at 2+ players (`QueueService`).
+- Queue starts at map-specific `minPlayers` from `maps.yml` (`QueueService`).
 
 ### 2) Countdown and team lock
 - Countdown runs for 20s.
@@ -93,5 +93,6 @@ On enable:
 - `GuiRefreshService`/`GuiAutoRefreshTask`: refresh server selection UI state.
 
 ## Notable Technical Caveats
-- `maps.yml` fields `lobbySpawn`, `blocks`, `spawn.safeCheckRadius` are present in config but currently not parsed/used by `MapDefinition`/logic.
+- `maps.yml` field `lobbySpawn` is parsed and applied on lobby transitions.
+- `blocks.*` and `spawn.safeCheckRadius` are currently documented as deferred behavior.
 - `GameStartService` and `MatchEndService` were legacy paths and are removed. Active flow is centered in `MatchOrchestrator` + `WinCheckService`.

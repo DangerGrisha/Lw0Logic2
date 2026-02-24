@@ -185,10 +185,12 @@ Status values: `TODO | IN_PROGRESS | DONE | BLOCKED`
   - No silent config fields without documentation.
 
 ### T32 - Final regression and docs update
-- Status: TODO
+- Status: BLOCKED
 - Parallel: NO
 - Scope: Validate end-to-end flow and finalize docs.
 - Files: `docs/README.md`, `docs/ARCHITECTURE.md`, `docs/OPERATIONS.md`
+- Completed Date: 2026-02-24
+- Result Note: Automated regression (`clean test build`) passed and docs were updated; manual gameplay checklist requires live server verification.
 - Steps:
   - Run build.
   - Run manual gameplay checklist.
@@ -203,6 +205,7 @@ Status values: `TODO | IN_PROGRESS | DONE | BLOCKED`
 
 ## Manual Gameplay Checklist
 Mark each as `PASS/FAIL` during T32.
+Current run status: `NOT_RUN` (requires live Paper server session).
 
 - Join -> player lands in lobby with correct item(s).
 - Compass opens server selection GUI.
@@ -226,6 +229,7 @@ Mark each as `PASS/FAIL` during T32.
 - 2026-02-24: T22 completed by wiring map `lobbySpawn` into runtime lobby teleports.
 - 2026-02-24: T30 completed with consistent structured operational logging.
 - 2026-02-24: T31 completed with explicit deferred documentation for remaining config fields.
+- 2026-02-24: T32 automated regression passed; manual gameplay verification pending on live server.
 - 2026-02-24: T00 baseline completed. Build status `SUCCESS` (Gradle 8.7, task `build`), docs set verified readable.
 - 2026-02-24: T10 completed with map-specific min-player queue rules and unit tests.
 - 2026-02-24: T11 completed with single timer-start path and duration rule tests.

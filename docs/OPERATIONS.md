@@ -42,14 +42,14 @@ Check:
 ### Queue countdown never starts
 Check:
 - players are actually in `WAITING` state
-- at least 2 players in the same target world
+- players count meets map `minPlayers` for that world
 - world is not restarting
 
 ### Match ends but world does not reset correctly
 Check:
 - Multiverse command availability and permissions
 - template world exists (`templateWorld` in `maps.yml`)
-- console logs from `[WorldService]`
+- structured ops logs (`[Ops] flow=world_reset ...`)
 
 ### Class items not given
 Check:
@@ -57,9 +57,7 @@ Check:
 - external commands in `ClassItemManager` exist and are executable
 - player does not already have `KIT_GIVEN` scoreboard tag
 
-## Recommended Hardening Tasks
-1. Use `map.minPlayers` in `QueueService` instead of fixed constant.
-2. Parse/use `lobbySpawn`, `blocks.*`, and `safeCheckRadius` from map config.
-3. Remove duplicate `MatchTimer.start(...)` call in `MatchOrchestrator`.
-4. Consolidate overlapping interaction listeners (`InteractRouterListener` vs `InteractHubListener`).
-5. Decide and remove legacy/alternate flow code (`GameStartService`/`MatchEndService`) if unused.
+## Remaining Hardening Backlog
+1. Implement `spawn.safeCheckRadius` behavior in `SpawnService`.
+2. Implement `blocks.unbreakable` and `blocks.breakable3hits` gameplay rules.
+3. Add integration tests with a Paper test harness (for end-to-end state transitions).
