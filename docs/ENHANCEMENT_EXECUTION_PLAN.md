@@ -109,7 +109,7 @@ Status values: `TODO | IN_PROGRESS | DONE | BLOCKED`
   - Single clear interaction route in production flow.
 
 ### T21 - Decide legacy flow ownership
-- Status: TODO
+- Status: DONE
 - Parallel: NO
 - Scope: Clarify whether `GameStartService` and `MatchEndService` are active or legacy.
 - Files:
@@ -117,6 +117,8 @@ Status values: `TODO | IN_PROGRESS | DONE | BLOCKED`
   - `src/main/java/org/money/money/match/MatchEndService.java`
   - `src/main/java/org/money/money/match/MatchOrchestrator.java`
   - `docs/ARCHITECTURE.md`
+- Completed Date: 2026-02-24
+- Result Note: `MatchOrchestrator` is now authoritative; legacy `GameStartService`/`MatchEndService` removed and flow docs updated.
 - Steps:
   - Confirm active flow entrypoints.
   - Deprecate or remove unused path(s).
@@ -214,6 +216,7 @@ Mark each as `PASS/FAIL` during T32.
 - 2026-02-24: Plan created.
 - 2026-02-24: T12 completed with reset guardrails for missing map/template and safe failure recovery.
 - 2026-02-24: T20 completed with unified interact routing and removed listener overlap.
+- 2026-02-24: T21 completed by removing legacy start/end services and unifying end flow in MatchOrchestrator.
 - 2026-02-24: T00 baseline completed. Build status `SUCCESS` (Gradle 8.7, task `build`), docs set verified readable.
 - 2026-02-24: T10 completed with map-specific min-player queue rules and unit tests.
 - 2026-02-24: T11 completed with single timer-start path and duration rule tests.

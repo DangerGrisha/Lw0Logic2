@@ -20,7 +20,10 @@ public final class WinCheckService {
     // чтобы не запускать празднование 10 раз
     private static final Set<String> endingWorlds = new HashSet<>();
 
-    /** Call this periodically OR after every death. */
+    /**
+     * Call this periodically OR after every death.
+     * End-of-match handoff is routed to {@link MatchOrchestrator#endMatch(String)}.
+     */
     public static void checkLastTeamAlive(String worldName) {
         if (endingWorlds.contains(worldName)) return;
 
@@ -78,8 +81,8 @@ public final class WinCheckService {
                     cancel();
                     endingWorlds.remove(worldName);
 
-                    // ✅ endgame (твоя логика)
-                    MatchEndService.end(worldName);
+                    // authoritative end-flow entrypoint
+                    MatchOrchestrator.endMatch(worldName);
                     return;
                 }
 

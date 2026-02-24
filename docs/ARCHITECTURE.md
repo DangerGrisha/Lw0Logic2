@@ -78,7 +78,10 @@ On enable:
 ### 5) Win/end/restart
 - `OnDeathListener` respawns dead players into spectator mode and runs `WinCheckService`.
 - `WinCheckService` detects last alive team and runs 10s celebration.
-- End flow sends players back to lobby, clears class choices, resets border/timer.
+- End flow uses `MatchOrchestrator.endMatch(world)` as the single entrypoint:
+  - sends players back to lobby
+  - clears class choices
+  - resets border/timer
 - `WorldService.resetWorld` performs Multiverse clone/reset sequence and marks world available.
 
 ## Key Components
@@ -90,8 +93,5 @@ On enable:
 - `GuiRefreshService`/`GuiAutoRefreshTask`: refresh server selection UI state.
 
 ## Notable Technical Caveats
-- `MatchOrchestrator.startMatch` starts `MatchTimer` twice; second call wins.
-- `QueueService` minimum players is constant (`2`), not map-specific `minPlayers`.
 - `maps.yml` fields `lobbySpawn`, `blocks`, `spawn.safeCheckRadius` are present in config but currently not parsed/used by `MapDefinition`/logic.
-- `InteractRouterListener` overlaps with `InteractHubListener` and still contains TODO messaging behavior.
-- `GameStartService` and `MatchEndService` exist as alternate/legacy flow pieces; main flow is centered in `MatchOrchestrator` + `WinCheckService`.
+- `GameStartService` and `MatchEndService` were legacy paths and are removed. Active flow is centered in `MatchOrchestrator` + `WinCheckService`.
