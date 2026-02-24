@@ -3,9 +3,12 @@ package org.money.money.session;
 
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.money.money.Main;
+import org.money.money.config.MapDefinition;
 import org.money.money.items.WaitingItems;
 
 import java.util.*;
@@ -75,9 +78,13 @@ public class SessionService {
 
         // 2) Teleport if requested
         if (targetWorldName != null) {
-            World w = Bukkit.getWorld(targetWorldName);
-            if (w != null) {
-                p.teleport(w.getSpawnLocation());
+            if (newState == LOBBY) {
+                teleportToLobbyOrFallback(p, targetWorldName);
+            } else {
+                World w = Bukkit.getWorld(targetWorldName);
+                if (w != null) {
+                    p.teleport(w.getSpawnLocation());
+                }
             }
         }
 
@@ -127,6 +134,32 @@ public class SessionService {
         try {
             if (p.getOpenInventory() != null) p.closeInventory();
         } catch (Throwable ignored) {}
+    }
+
+    /**
+     * Uses map-level lobby spawn when configured for the player's current map.
+     * Falls back to target world spawn when config/world is unavailable.
+     */
+    private void teleportToLobbyOrFallback(Player p, String fallbackWorldName) {
+        MapDefinition sourceMap = Main.getInstance().getMapRegistry().byWorld(safeWorldName(p));
+        String targetLobbyWorldName = LobbySpawnRules.resolveLobbyWorldName(sourceMap, fallbackWorldName);
+        World targetWorld = Bukkit.getWorld(targetLobbyWorldName);
+
+        if (targetWorld == null) {
+            plugin.getLogger().warning("[Session] lobby target world not found: " + targetLobbyWorldName
+                    + ", fallback=" + fallbackWorldName);
+            World fallbackWorld = Bukkit.getWorld(fallbackWorldName);
+            if (fallbackWorld != null) p.teleport(fallbackWorld.getSpawnLocation());
+            return;
+        }
+
+        if (LobbySpawnRules.hasConfiguredLobbySpawn(sourceMap) && sourceMap.lobbySpawn.world.trim().equalsIgnoreCase(targetLobbyWorldName)) {
+            var ls = sourceMap.lobbySpawn;
+            p.teleport(new Location(targetWorld, ls.x, ls.y, ls.z, ls.yaw, ls.pitch));
+            return;
+        }
+
+        p.teleport(targetWorld.getSpawnLocation());
     }
 
     private String safeWorldName(Player p) {

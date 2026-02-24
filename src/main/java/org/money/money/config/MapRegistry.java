@@ -51,11 +51,26 @@ public class MapRegistry {
                     boolean enabled  = getBool(m, "enabled", true);
 
                     @SuppressWarnings("unchecked")
+                    Map<?, ?> lobbySpawnMap = (m.get("lobbySpawn") instanceof Map<?, ?> lm) ? lm : java.util.Collections.emptyMap();
+                    @SuppressWarnings("unchecked")
                     Map<?, ?> borderMap = (m.get("border") instanceof Map<?, ?> bm) ? bm : java.util.Collections.emptyMap();
                     @SuppressWarnings("unchecked")
                     Map<?, ?> spawnMap  = (m.get("spawn")  instanceof Map<?, ?> sm) ? sm : java.util.Collections.emptyMap();
                     @SuppressWarnings("unchecked")
                     Map<?, ?> mobsMap   = (m.get("mobs")   instanceof Map<?, ?> mm) ? mm : java.util.Collections.emptyMap();
+
+                    MapDefinition.LobbySpawnSettings lobbySpawn = null;
+                    String lobbyWorld = getStr(lobbySpawnMap, "world", null);
+                    if (lobbyWorld != null && !lobbyWorld.isBlank()) {
+                        lobbySpawn = new MapDefinition.LobbySpawnSettings(
+                                lobbyWorld,
+                                getDouble(lobbySpawnMap, "x", 0.5),
+                                getDouble(lobbySpawnMap, "y", 70.0),
+                                getDouble(lobbySpawnMap, "z", 0.5),
+                                (float) getDouble(lobbySpawnMap, "yaw", 0.0),
+                                (float) getDouble(lobbySpawnMap, "pitch", 0.0)
+                        );
+                    }
 
                     // border
                     var border = new MapDefinition.BorderSettings(
@@ -92,7 +107,7 @@ public class MapRegistry {
                     );
 
                     maps.add(new MapDefinition(id, displayName, worldName, templateWorld,
-                            minPlayers, maxPlayers, enabled, border, spawn, mobs));
+                            minPlayers, maxPlayers, enabled, lobbySpawn, border, spawn, mobs));
                 }
 
             }
