@@ -9,6 +9,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
 import org.money.money.gui.ServerSelectionGUI;
 import org.money.money.Main;
+import org.money.money.session.HubService;
 import org.money.money.session.PlayerState;
 import org.money.money.session.SessionService;
 
@@ -35,12 +36,10 @@ public class SpectatorInventoryMenuClickListener implements Listener {
             return;
         }
 
-        // Example: red concrete -> go to hub
-        if (item.getType() == Material.RED_CONCRETE) {
+        // hub item (red concrete/red dye)
+        if (item.getType() == Material.RED_CONCRETE || item.getType() == Material.RED_DYE) {
             e.setCancelled(true);
-            // choose ONE:
-            // p.performCommand("server lobby"); // if Bungee
-            p.teleport(p.getServer().getWorld("world").getSpawnLocation());
+            HubService.sendToHub(p);
             return;
         }
     }

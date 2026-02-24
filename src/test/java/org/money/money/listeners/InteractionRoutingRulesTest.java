@@ -19,7 +19,7 @@ class InteractionRoutingRulesTest {
     void resolvesRedConcreteToLobbyForWaiting() {
         assertEquals(
                 InteractionRoutingRules.Action.RETURN_TO_LOBBY,
-                InteractionRoutingRules.resolveAction(PlayerState.WAITING, InteractionRoutingRules.ItemKey.RED_CONCRETE)
+                InteractionRoutingRules.resolveAction(PlayerState.WAITING, InteractionRoutingRules.ItemKey.HUB_ITEM)
         );
     }
 

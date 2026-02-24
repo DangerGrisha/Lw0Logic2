@@ -17,7 +17,7 @@ public final class WaitingItems {
             wool.setItemMeta(meta);
         }
 
-        p.getInventory().setItem(8, new ItemStack(Material.RED_CONCRETE));
+        p.getInventory().setItem(8, new ItemStack(Material.RED_DYE));
 
         p.getInventory().setItem(4, wool);
         p.updateInventory();

@@ -6,7 +6,7 @@ public final class InteractionRoutingRules {
 
     public enum ItemKey {
         COMPASS,
-        RED_CONCRETE,
+        HUB_ITEM,
         OTHER
     }
 
@@ -28,7 +28,7 @@ public final class InteractionRoutingRules {
             return Action.OPEN_SERVER_MENU;
         }
 
-        if (itemType == ItemKey.RED_CONCRETE && (state == PlayerState.WAITING || state == PlayerState.SPECTATOR)) {
+        if (itemType == ItemKey.HUB_ITEM && (state == PlayerState.WAITING || state == PlayerState.SPECTATOR)) {
             return Action.RETURN_TO_LOBBY;
         }
 
