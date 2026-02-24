@@ -93,13 +93,23 @@ public final class MatchOrchestrator {
     }
 
     public static void endMatch(String worldName) {
+        endMatch(worldName, false);
+    }
+
+    /**
+     * Ends current match and starts world reset flow.
+     * @param force when true, bypasses "already restarting" guard (used by /endgame).
+     */
+    public static void endMatch(String worldName, boolean force) {
         MatchWorld mw = MatchWorldService.getOrCreate(worldName);
 
-        // prevent double end
-        if (mw.getState() == WorldState.RESTARTING) return;
+        if (MatchEndRules.shouldSkipEnd(mw.getState(), force)) {
+            OpsLog.info("match_end", worldName, null, "already_restarting", "skipping duplicate end flow");
+            return;
+        }
 
         mw.setState(WorldState.RESTARTING);
-        OpsLog.info("match_end", worldName, null, null, "begin end flow");
+        OpsLog.info("match_end", worldName, null, force ? "forced" : null, "begin end flow");
 
         // stop timer + stop queue countdown if running
         MatchTimer.stop(worldName);

@@ -59,10 +59,7 @@ public final class WinCheckService {
         if (w == null) return;
 
         endingWorlds.add(worldName);
-
-        // mark match as not running (optional, but prevents other logic)
-        MatchWorld mw = MatchWorldService.get(worldName);
-        if (mw != null) mw.setState(WorldState.RESTARTING);
+        OpsLog.info("win_check", worldName, null, null, "winner detected, celebration started");
 
         Bukkit.broadcastMessage(winner.chat.toString() + "§l" + winner.id + " §aWINS! §7(ending in 10s)");
 
