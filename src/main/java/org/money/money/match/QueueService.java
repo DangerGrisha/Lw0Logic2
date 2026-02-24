@@ -24,10 +24,12 @@ public class QueueService {
      */
     public static void tryStartCountdown(String worldName) {
         World w = Bukkit.getWorld(worldName);
-        if (w == null) return;
+        if (w == null) {
+            OpsLog.warn("queue_start", worldName, null, "world_not_loaded", "cannot start countdown");
+            return;
+        }
 
-        Main.getInstance().getLogger().info("[Queue] tryStartCountdown world=" + worldName
-                + " players=" + w.getPlayers().size());
+        OpsLog.info("queue_start", worldName, null, null, "players=" + w.getPlayers().size());
 
         // hard block while resetting
         if (WorldService.isRestarting(worldName)) return;
@@ -100,8 +102,8 @@ public class QueueService {
     private static int resolveMinPlayers(String worldName) {
         MapDefinition map = Main.getInstance().getMapRegistry().byWorld(worldName);
         if (map == null) {
-            Main.getInstance().getLogger().warning("[Queue] map not found for world=" + worldName
-                    + ", using default minPlayers=" + DEFAULT_MIN_PLAYERS);
+            OpsLog.warn("queue_start", worldName, null, "map_not_found",
+                    "using default minPlayers=" + DEFAULT_MIN_PLAYERS);
             return DEFAULT_MIN_PLAYERS;
         }
         return QueueRules.normalizeMinPlayers(map.minPlayers);

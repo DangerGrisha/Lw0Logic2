@@ -10,6 +10,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.money.money.Main;
 import org.money.money.config.MapDefinition;
 import org.money.money.items.WaitingItems;
+import org.money.money.match.OpsLog;
 
 import java.util.*;
 
@@ -113,7 +114,7 @@ public class SessionService {
             case LOBBY -> {
                 p.setGameMode(GameMode.ADVENTURE);
                 p.getInventory().clear();
-                plugin.getLogger().info("[Session] LOBBY -> give items to " + p.getName());
+                OpsLog.info("session_state", safeWorldName(p), p.getName(), null, "state=LOBBY inventory prepared");
                 //LobbyItems.giveTo(p); // <-- your existing class
                 p.getInventory().setItem(0, new org.bukkit.inventory.ItemStack(org.bukkit.Material.COMPASS));
             }
@@ -146,8 +147,8 @@ public class SessionService {
         World targetWorld = Bukkit.getWorld(targetLobbyWorldName);
 
         if (targetWorld == null) {
-            plugin.getLogger().warning("[Session] lobby target world not found: " + targetLobbyWorldName
-                    + ", fallback=" + fallbackWorldName);
+            OpsLog.warn("session_lobby_tp", safeWorldName(p), p.getName(), "target_world_not_found",
+                    "target=" + targetLobbyWorldName + " fallback=" + fallbackWorldName);
             World fallbackWorld = Bukkit.getWorld(fallbackWorldName);
             if (fallbackWorld != null) p.teleport(fallbackWorld.getSpawnLocation());
             return;
