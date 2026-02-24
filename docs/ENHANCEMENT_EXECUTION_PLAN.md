@@ -36,7 +36,7 @@ Status values: `TODO | IN_PROGRESS | DONE | BLOCKED`
 ## Phase 1 - Critical correctness fixes
 
 ### T10 - Use map-specific minimum players in queue logic
-- Status: TODO
+- Status: IN_PROGRESS
 - Parallel: NO
 - Scope: Replace hardcoded min players in `QueueService` with `MapDefinition.minPlayers` for each world.
 - Files: `src/main/java/org/money/money/match/QueueService.java`
