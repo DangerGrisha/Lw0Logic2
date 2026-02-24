@@ -36,10 +36,12 @@ Status values: `TODO | IN_PROGRESS | DONE | BLOCKED`
 ## Phase 1 - Critical correctness fixes
 
 ### T10 - Use map-specific minimum players in queue logic
-- Status: IN_PROGRESS
+- Status: DONE
 - Parallel: NO
 - Scope: Replace hardcoded min players in `QueueService` with `MapDefinition.minPlayers` for each world.
 - Files: `src/main/java/org/money/money/match/QueueService.java`
+- Completed Date: 2026-02-24
+- Result Note: Queue now resolves `minPlayers` from map config with safe fallback; build+tests pass.
 - Steps:
   - Resolve map by world via `Main.getInstance().getMapRegistry().byWorld(worldName)`.
   - Fallback to safe default when map is missing.
@@ -51,10 +53,12 @@ Status values: `TODO | IN_PROGRESS | DONE | BLOCKED`
   - No hardcoded `MIN_PLAYERS` behavior remains.
 
 ### T11 - Remove duplicate match timer start
-- Status: TODO
+- Status: DONE
 - Parallel: NO
 - Scope: Ensure `MatchTimer.start(...)` is invoked once per match start.
 - Files: `src/main/java/org/money/money/match/MatchOrchestrator.java`
+- Completed Date: 2026-02-24
+- Result Note: Removed duplicate timer start; timer now starts once via map-driven duration resolver.
 - Steps:
   - Remove duplicate call.
   - Keep config-driven duration (`map.border.totalSeconds`) as source.
@@ -205,3 +209,5 @@ Mark each as `PASS/FAIL` during T32.
 ## Execution Log
 - 2026-02-24: Plan created.
 - 2026-02-24: T00 baseline completed. Build status `SUCCESS` (Gradle 8.7, task `build`), docs set verified readable.
+- 2026-02-24: T10 completed with map-specific min-player queue rules and unit tests.
+- 2026-02-24: T11 completed with single timer-start path and duration rule tests.

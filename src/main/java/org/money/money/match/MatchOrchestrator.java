@@ -20,8 +20,6 @@ import static org.money.money.match.MobSpawnService.spawnPassiveMobsForMap;
 
 public final class MatchOrchestrator {
 
-    private static final int MATCH_SECONDS = 20 * 60;
-
     private MatchOrchestrator() {}
 
     public static void onCountdownFinished(String worldName) {
@@ -32,6 +30,9 @@ public final class MatchOrchestrator {
         startMatch(worldName);
     }
 
+    /**
+     * Transitions a world to running state and starts match systems (teams, mobs, border, timer).
+     */
     public static void startMatch(String worldName) {
         World w = Bukkit.getWorld(worldName);
         if (w == null) return;
@@ -77,15 +78,11 @@ public final class MatchOrchestrator {
         //spawn mobs
         spawnPassiveMobsForMap(worldName);
 
-        // ✅ start timer bossbar
-        MatchTimer.start(worldName, MATCH_SECONDS);
-
-        //boarder
+        // border + match timer are both map-driven
         MapDefinition map = Main.getInstance().getMapRegistry().byWorld(worldName);
         BorderService.applyOnMatchStart(worldName, map);
 
-        // и таймер игры тоже оттуда же:
-        MatchTimer.start(worldName, map.border.totalSeconds);
+        MatchTimer.start(worldName, MatchTimingRules.resolveMatchSeconds(map));
 
 
         Bukkit.broadcastMessage("§a[Match] Started in " + worldName);
