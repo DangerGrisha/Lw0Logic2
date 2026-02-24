@@ -69,10 +69,12 @@ Status values: `TODO | IN_PROGRESS | DONE | BLOCKED`
   - Single timer invocation path.
 
 ### T12 - Guardrails for world reset null cases
-- Status: TODO
+- Status: DONE
 - Parallel: NO
 - Scope: Harden reset logic when map or template world is missing.
 - Files: `src/main/java/org/money/money/match/WorldService.java`
+- Completed Date: 2026-02-24
+- Result Note: Added map/template validation, failure-safe unmarking of restarting state, and unit tests for template resolution.
 - Steps:
   - Add null checks for map lookup.
   - Validate template world field before clone command.
@@ -208,6 +210,7 @@ Mark each as `PASS/FAIL` during T32.
 
 ## Execution Log
 - 2026-02-24: Plan created.
+- 2026-02-24: T12 completed with reset guardrails for missing map/template and safe failure recovery.
 - 2026-02-24: T00 baseline completed. Build status `SUCCESS` (Gradle 8.7, task `build`), docs set verified readable.
 - 2026-02-24: T10 completed with map-specific min-player queue rules and unit tests.
 - 2026-02-24: T11 completed with single timer-start path and duration rule tests.

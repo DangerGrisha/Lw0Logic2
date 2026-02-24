@@ -36,39 +36,62 @@ public final class WorldService {
         Main.getInstance().getLogger().info("[WorldService] cmd> " + s);
     }
 
+    /**
+     * Resets a match world by deleting/recloning via Multiverse commands.
+     * When reset fails, restarting flag is cleared to avoid stuck-world state.
+     */
     public static void resetWorld(String worldName) {
+        if (worldName == null || worldName.isBlank()) {
+            Main.getInstance().getLogger().warning("[WorldService] resetWorld called with invalid worldName");
+            return;
+        }
+
         markRestarting(worldName);
 
         new BukkitRunnable() {
             @Override public void run() {
-                // 0) если мир реально в памяти -> unload через Bukkit
-                World w = Bukkit.getWorld(worldName);
-                if (w != null) {
-                    // телепортни игроков в лобби заранее в твоём endMatch
-                    boolean ok = Bukkit.unloadWorld(w, false);
-                    Main.getInstance().getLogger().info("[WorldService] unload Bukkit " + worldName + " -> " + ok);
+                MapDefinition map = Main.getInstance().getMapRegistry().byWorld(worldName);
+                if (map == null) {
+                    failReset(worldName, "map config not found for world");
+                    return;
                 }
 
-                // 1) убедиться что MV "знает" мир, иначе delete не сработает
-                // если MV не знает — делаем import (это безопасно, если папка есть)
-                cmd("mv import " + worldName + " normal");
+                String templateWorld = WorldResetRules.resolveTemplateWorld(map);
+                if (templateWorld == null) {
+                    failReset(worldName, "templateWorld missing/blank for map id=" + map.id);
+                    return;
+                }
 
-                // 2) теперь уже delete + confirm
-                cmd("mv delete " + worldName);
-                cmd("mv confirm");
+                try {
+                    // 0) unload if currently loaded
+                    World w = Bukkit.getWorld(worldName);
+                    if (w != null) {
+                        boolean ok = Bukkit.unloadWorld(w, false);
+                        Main.getInstance().getLogger().info("[WorldService] unload Bukkit " + worldName + " -> " + ok);
+                    }
 
-                // 3) на всякий случай remove из конфигов (если остался)
-                cmd("mv remove " + worldName);
+                    // 1) ensure MV knows the world before delete
+                    cmd("mv import " + worldName + " normal");
 
-                // 4) clone из шаблона
-                MapDefinition map = Main.getInstance().getMapRegistry().byWorld(worldName);
-                cmd("mv clone " + map.templateWorld + " " + worldName);
+                    // 2) delete + confirm
+                    cmd("mv delete " + worldName);
+                    cmd("mv confirm");
 
-                // 5) import + load (не всегда нужно, но стабильно)
-                cmd("mv import " + worldName + " normal");
-                cmd("mv load " + worldName);
+                    // 3) cleanup registration
+                    cmd("mv remove " + worldName);
 
-                // 6) чуть подождём и снимем restarting
+                    // 4) clone from template
+                    cmd("mv clone " + templateWorld + " " + worldName);
+
+                    // 5) import + load
+                    cmd("mv import " + worldName + " normal");
+                    cmd("mv load " + worldName);
+                } catch (Exception e) {
+                    failReset(worldName, "exception while resetting: " + e.getMessage());
+                    return;
+                }
+
+                // 6) verify load and clear restart state safely
                 new BukkitRunnable() {
                     @Override public void run() {
                         boolean loaded = Bukkit.getWorld(worldName) != null;
@@ -79,17 +102,28 @@ public final class WorldService {
 
                             MatchWorld mw = MatchWorldService.getOrCreate(worldName);
                             mw.setState(WorldState.AVAILABLE);
-                            mw.setCountdownTask(null); // если надо
+                            mw.setCountdownTask(null);
 
                             GuiRefreshService.refreshServerSelectionForAllViewers();
                         } else {
-                            Main.getInstance().getLogger().warning("[WorldService] world not loaded yet: " + worldName);
+                            failReset(worldName, "world not loaded after reset sequence");
                         }
                     }
-                }.runTaskLater(Main.getInstance(), 40L); // 2 секунды
+                }.runTaskLater(Main.getInstance(), 40L);
             }
         }.runTask(Main.getInstance());
 
 
+    }
+
+    private static void failReset(String worldName, String reason) {
+        Main.getInstance().getLogger().warning("[WorldService] reset failed world=" + worldName + " reason=" + reason);
+        unmarkRestarting(worldName);
+
+        MatchWorld mw = MatchWorldService.getOrCreate(worldName);
+        mw.setState(WorldState.AVAILABLE);
+        mw.setCountdownTask(null);
+
+        GuiRefreshService.refreshServerSelectionForAllViewers();
     }
 }
