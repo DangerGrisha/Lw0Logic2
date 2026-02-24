@@ -17,7 +17,7 @@ public final class SpectatorItems {
     }
 
     public static ItemStack hubItem() {
-        ItemStack it = new ItemStack(Material.RED_CONCRETE);
+        ItemStack it = new ItemStack(Material.RED_DYE);
         ItemMeta im = it.getItemMeta();
         im.setDisplayName("§cReturn to Hub");
         it.setItemMeta(im);

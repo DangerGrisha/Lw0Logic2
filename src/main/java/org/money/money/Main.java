@@ -48,6 +48,7 @@ public final class Main extends JavaPlugin {
         }, 1L);
 
         getCommand("endgame").setExecutor(new org.money.money.commands.EndGameCommand());
+        getCommand("hub").setExecutor(new org.money.money.commands.HubCommand());
 
         Bukkit.getPluginManager().registerEvents(new org.money.money.listeners.TeamSelectListener(), this);
 
