@@ -35,7 +35,10 @@ public final class MatchOrchestrator {
      */
     public static void startMatch(String worldName) {
         World w = Bukkit.getWorld(worldName);
-        if (w == null) return;
+        if (w == null) {
+            OpsLog.warn("match_start", worldName, null, "world_not_loaded", "cannot start match");
+            return;
+        }
 
         MatchWorld mw = MatchWorldService.getOrCreate(worldName);
         mw.setState(WorldState.RUNNING);
@@ -85,6 +88,7 @@ public final class MatchOrchestrator {
         MatchTimer.start(worldName, MatchTimingRules.resolveMatchSeconds(map));
 
 
+        OpsLog.info("match_start", worldName, null, null, "match systems started");
         Bukkit.broadcastMessage("§a[Match] Started in " + worldName);
     }
 
@@ -95,6 +99,7 @@ public final class MatchOrchestrator {
         if (mw.getState() == WorldState.RESTARTING) return;
 
         mw.setState(WorldState.RESTARTING);
+        OpsLog.info("match_end", worldName, null, null, "begin end flow");
 
         // stop timer + stop queue countdown if running
         MatchTimer.stop(worldName);

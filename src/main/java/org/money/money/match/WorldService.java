@@ -23,17 +23,17 @@ public final class WorldService {
 
     public static void markRestarting(String worldName) {
         restarting.add(worldName.toLowerCase());
-        Main.getInstance().getLogger().info("[WorldService] markRestarting " + worldName);
+        OpsLog.info("world_reset", worldName, null, null, "mark restarting");
     }
 
     public static void unmarkRestarting(String worldName) {
         restarting.remove(worldName.toLowerCase());
-        Main.getInstance().getLogger().info("[WorldService] unmarkRestarting " + worldName);
+        OpsLog.info("world_reset", worldName, null, null, "unmark restarting");
     }
 
     private static void cmd(String s) {
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), s);
-        Main.getInstance().getLogger().info("[WorldService] cmd> " + s);
+        OpsLog.info("world_reset_cmd", null, null, null, s);
     }
 
     /**
@@ -42,7 +42,7 @@ public final class WorldService {
      */
     public static void resetWorld(String worldName) {
         if (worldName == null || worldName.isBlank()) {
-            Main.getInstance().getLogger().warning("[WorldService] resetWorld called with invalid worldName");
+            OpsLog.warn("world_reset", worldName, null, "invalid_world_name", "resetWorld called with invalid world name");
             return;
         }
 
@@ -67,7 +67,7 @@ public final class WorldService {
                     World w = Bukkit.getWorld(worldName);
                     if (w != null) {
                         boolean ok = Bukkit.unloadWorld(w, false);
-                        Main.getInstance().getLogger().info("[WorldService] unload Bukkit " + worldName + " -> " + ok);
+                        OpsLog.info("world_reset", worldName, null, null, "unload result=" + ok);
                     }
 
                     // 1) ensure MV knows the world before delete
@@ -95,7 +95,7 @@ public final class WorldService {
                 new BukkitRunnable() {
                     @Override public void run() {
                         boolean loaded = Bukkit.getWorld(worldName) != null;
-                        Main.getInstance().getLogger().info("[WorldService] post-load check " + worldName + " loaded=" + loaded);
+                        OpsLog.info("world_reset", worldName, null, null, "post-load loaded=" + loaded);
 
                         if (loaded) {
                             unmarkRestarting(worldName);
@@ -117,7 +117,7 @@ public final class WorldService {
     }
 
     private static void failReset(String worldName, String reason) {
-        Main.getInstance().getLogger().warning("[WorldService] reset failed world=" + worldName + " reason=" + reason);
+        OpsLog.warn("world_reset", worldName, null, reason, "reset failed");
         unmarkRestarting(worldName);
 
         MatchWorld mw = MatchWorldService.getOrCreate(worldName);

@@ -154,10 +154,12 @@ Status values: `TODO | IN_PROGRESS | DONE | BLOCKED`
 ## Phase 3 - Hardening, cleanup, and documentation
 
 ### T30 - Logging and failure-message consistency
-- Status: TODO
+- Status: DONE
 - Parallel: YES
 - Scope: Normalize logs for queue/start/end/reset/class assignment failures.
 - Files: `src/main/java/org/money/money/**/*Service.java`
+- Completed Date: 2026-02-24
+- Result Note: Added structured `OpsLog` format and applied it across queue/start/end/reset/class/session paths.
 - Steps:
   - Use consistent prefixes and actionable context (`world`, `player`, `reason`).
 - Verification:
@@ -220,6 +222,7 @@ Mark each as `PASS/FAIL` during T32.
 - 2026-02-24: T20 completed with unified interact routing and removed listener overlap.
 - 2026-02-24: T21 completed by removing legacy start/end services and unifying end flow in MatchOrchestrator.
 - 2026-02-24: T22 completed by wiring map `lobbySpawn` into runtime lobby teleports.
+- 2026-02-24: T30 completed with consistent structured operational logging.
 - 2026-02-24: T00 baseline completed. Build status `SUCCESS` (Gradle 8.7, task `build`), docs set verified readable.
 - 2026-02-24: T10 completed with map-specific min-player queue rules and unit tests.
 - 2026-02-24: T11 completed with single timer-start path and duration rule tests.

@@ -30,10 +30,13 @@ public class ClassSelectionService {
 
     public static void start(String worldName) {
         World w = Bukkit.getWorld(worldName);
-        if (w == null) return;
+        if (w == null) {
+            OpsLog.warn("class_select", worldName, null, "world_not_loaded", "cannot start class selection");
+            return;
+        }
 
         activeWorlds.add(worldName);
-        Main.getInstance().getLogger().info("[ClassSelect] start world=" + worldName + " players=" + w.getPlayers().size());
+        OpsLog.info("class_select", worldName, null, null, "start players=" + w.getPlayers().size());
 
         for (Player p : w.getPlayers()) {
             // hard clean before selection
@@ -82,6 +85,8 @@ public class ClassSelectionService {
                     p.setCanPickupItems(true);
                     p.sendMessage("§aClass selected: §f" + c);
                 }
+
+                OpsLog.info("class_select", worldName, null, null, "selection finished");
 
                 // NEXT STEP
                 MatchOrchestrator.afterClassSelection(worldName);
