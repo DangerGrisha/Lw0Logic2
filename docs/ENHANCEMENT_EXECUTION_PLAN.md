@@ -168,13 +168,15 @@ Status values: `TODO | IN_PROGRESS | DONE | BLOCKED`
   - Key flows emit consistent operational logs.
 
 ### T31 - Optional config wiring backlog (`safeCheckRadius`, `blocks.*`)
-- Status: TODO
+- Status: DONE
 - Parallel: NO
 - Scope: Implement currently ignored fields or explicitly document as deferred.
 - Files:
   - `src/main/java/org/money/money/config/*`
   - related listener/gameplay files
   - `docs/CONFIGURATION.md`
+- Completed Date: 2026-02-24
+- Result Note: Added explicit deferred backlog for `safeCheckRadius` and `blocks.*` with implementation rationale.
 - Steps:
   - Either implement behavior or add deferred note with reason.
 - Verification:
@@ -223,6 +225,7 @@ Mark each as `PASS/FAIL` during T32.
 - 2026-02-24: T21 completed by removing legacy start/end services and unifying end flow in MatchOrchestrator.
 - 2026-02-24: T22 completed by wiring map `lobbySpawn` into runtime lobby teleports.
 - 2026-02-24: T30 completed with consistent structured operational logging.
+- 2026-02-24: T31 completed with explicit deferred documentation for remaining config fields.
 - 2026-02-24: T00 baseline completed. Build status `SUCCESS` (Gradle 8.7, task `build`), docs set verified readable.
 - 2026-02-24: T10 completed with map-specific min-player queue rules and unit tests.
 - 2026-02-24: T11 completed with single timer-start path and duration rule tests.
