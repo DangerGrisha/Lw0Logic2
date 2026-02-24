@@ -6,6 +6,7 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.money.money.Main;
+import org.money.money.config.MapDefinition;
 import org.money.money.world.MatchWorld;
 import org.money.money.world.MatchWorldService;
 import org.money.money.world.WorldState;
@@ -14,9 +15,13 @@ import java.util.List;
 
 public class QueueService {
 
-    private static final int MIN_PLAYERS = 2;
+    private static final int DEFAULT_MIN_PLAYERS = 2;
     private static final int COUNTDOWN_SECONDS = 20;
 
+    /**
+     * Starts pre-match countdown for a world when the world has enough players and is not restarting/running.
+     * Required players are resolved from map config (`minPlayers`) with a safe fallback.
+     */
     public static void tryStartCountdown(String worldName) {
         World w = Bukkit.getWorld(worldName);
         if (w == null) return;
@@ -35,8 +40,9 @@ public class QueueService {
         // no queue if match running or restarting
         if (mw.getState() == WorldState.RUNNING || mw.getState() == WorldState.RESTARTING) return;
 
+        int minPlayers = resolveMinPlayers(worldName);
         List<Player> players = w.getPlayers();
-        if (players.size() < MIN_PLAYERS) {
+        if (players.size() < minPlayers) {
             stopCountdown(worldName);
             mw.setState(WorldState.WAITING);
             return;
@@ -59,7 +65,7 @@ public class QueueService {
                 }
 
                 List<Player> now = ww.getPlayers();
-                if (now.size() < MIN_PLAYERS) {
+                if (now.size() < minPlayers) {
                     now.forEach(p -> p.sendMessage("§cNot enough players. Countdown cancelled."));
                     stopCountdown(worldName);
                     return;
@@ -88,6 +94,22 @@ public class QueueService {
         task.runTaskTimer(Main.getInstance(), 0L, 20L);
     }
 
+    /**
+     * Resolves effective minimum players for a world from map config and logs when falling back.
+     */
+    private static int resolveMinPlayers(String worldName) {
+        MapDefinition map = Main.getInstance().getMapRegistry().byWorld(worldName);
+        if (map == null) {
+            Main.getInstance().getLogger().warning("[Queue] map not found for world=" + worldName
+                    + ", using default minPlayers=" + DEFAULT_MIN_PLAYERS);
+            return DEFAULT_MIN_PLAYERS;
+        }
+        return QueueRules.normalizeMinPlayers(map.minPlayers);
+    }
+
+    /**
+     * Stops and clears the running countdown task for the target world, if present.
+     */
     public static void stopCountdown(String worldName) {
         MatchWorld mw = MatchWorldService.get(worldName);
         if (mw == null) return;
