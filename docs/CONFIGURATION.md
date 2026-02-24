@@ -53,6 +53,17 @@ If you need those settings to affect gameplay, extend:
 - `MapRegistry.load`
 - runtime logic where rules should apply
 
+## Deferred Config Backlog
+- `spawn.safeCheckRadius`:
+  - Status: Deferred
+  - Reason: current spawn placement uses a simplified random-point flow; safe-area checks require a dedicated terrain-safety validator integrated into `SpawnService`.
+- `blocks.unbreakable`:
+  - Status: Deferred
+  - Reason: block-break policy is not yet centralized; enforcing this cleanly needs a world-aware rules layer in protection listeners.
+- `blocks.breakable3hits`:
+  - Status: Deferred
+  - Reason: this requires per-block durability tracking and reset semantics, which is a separate gameplay feature not yet implemented.
+
 ## Defaults and Fallbacks
 `MapRegistry` applies defaults if map fields are missing/invalid, for example:
 - `templateWorld`: `lastwarGame0`
