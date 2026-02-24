@@ -1,12 +1,12 @@
 # Build output
-build/
-out/
+/build/
+/out/
 
-# Gradle cache
-.gradle/
+# Gradle cache/state
+/.gradle/
 
 # IDE
-.idea/
+/.idea/
 *.iml
 .vscode/
 
