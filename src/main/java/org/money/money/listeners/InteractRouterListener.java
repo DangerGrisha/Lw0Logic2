@@ -1,7 +1,6 @@
 // FILE: src/main/java/org/money/money/listeners/InteractRouterListener.java
 package org.money.money.listeners;
 
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -9,12 +8,10 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.money.money.Main;
 import org.money.money.gui.ServerSelectionGUI;
-import org.money.money.session.PlayerState;
 import org.money.money.session.SessionService;
 
 /**
- * Routes item interactions based on PlayerState.
- * Step 1: only compass and white wool.
+ * Canonical interact-event router for hotbar actions across lobby/waiting/spectator flows.
  */
 public class InteractRouterListener implements Listener {
 
@@ -24,23 +21,24 @@ public class InteractRouterListener implements Listener {
         ItemStack it = e.getItem();
         if (it == null) return;
 
-        PlayerState state = SessionService.get().getState(p);
+        InteractionRoutingRules.ItemKey itemKey = switch (it.getType()) {
+            case COMPASS -> InteractionRoutingRules.ItemKey.COMPASS;
+            case RED_CONCRETE -> InteractionRoutingRules.ItemKey.RED_CONCRETE;
+            default -> InteractionRoutingRules.ItemKey.OTHER;
+        };
 
-        // LOBBY: Compass -> open map selection GUI (Step 2)
-        if (state == PlayerState.LOBBY && it.getType() == Material.COMPASS) {
+        InteractionRoutingRules.Action action =
+                InteractionRoutingRules.resolveAction(SessionService.get().getState(p), itemKey);
+
+        if (action == InteractionRoutingRules.Action.OPEN_SERVER_MENU) {
             e.setCancelled(true);
-
-            // If you already have ServerSelectionGUI:
             ServerSelectionGUI.open(p, Main.getInstance().getMapRegistry().getMaps());
-
-            p.sendMessage("§e[TODO] ServerSelectionGUI.open(player) in Step 2");
             return;
         }
 
-        // WAITING: White wool -> open team selection GUI
-        if (state == PlayerState.WAITING && it.getType() == Material.WHITE_WOOL) {
+        if (action == InteractionRoutingRules.Action.RETURN_TO_LOBBY) {
             e.setCancelled(true);
-            p.sendMessage("§eTeam selection will be added in Step 4 (TeamService/TeamSelectorGUI).");
+            SessionService.get().setState(p, org.money.money.session.PlayerState.LOBBY, "world");
         }
     }
 }

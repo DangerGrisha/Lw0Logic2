@@ -90,13 +90,15 @@ Status values: `TODO | IN_PROGRESS | DONE | BLOCKED`
 ## Phase 2 - Flow consolidation and config wiring
 
 ### T20 - Consolidate interaction routing
-- Status: TODO
+- Status: DONE
 - Parallel: NO
 - Scope: Remove overlap/conflict between `InteractRouterListener` and `InteractHubListener`.
 - Files: 
   - `src/main/java/org/money/money/listeners/InteractRouterListener.java`
   - `src/main/java/org/money/money/listeners/InteractHubListener.java`
   - `src/main/java/org/money/money/Main.java`
+- Completed Date: 2026-02-24
+- Result Note: `InteractRouterListener` is now canonical for interact events; `InteractHubListener` removed from runtime and codebase.
 - Steps:
   - Choose one listener as canonical router.
   - Remove TODO/debug messages from player-facing behavior.
@@ -211,6 +213,7 @@ Mark each as `PASS/FAIL` during T32.
 ## Execution Log
 - 2026-02-24: Plan created.
 - 2026-02-24: T12 completed with reset guardrails for missing map/template and safe failure recovery.
+- 2026-02-24: T20 completed with unified interact routing and removed listener overlap.
 - 2026-02-24: T00 baseline completed. Build status `SUCCESS` (Gradle 8.7, task `build`), docs set verified readable.
 - 2026-02-24: T10 completed with map-specific min-player queue rules and unit tests.
 - 2026-02-24: T11 completed with single timer-start path and duration rule tests.

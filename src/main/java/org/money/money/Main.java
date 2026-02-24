@@ -35,7 +35,6 @@ public final class Main extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(new ClassSelectorListener(), this);
         Bukkit.getPluginManager().registerEvents(new FreezeMoveListener(), this);
         Bukkit.getPluginManager().registerEvents(new OnDeathListener(), this);
-        Bukkit.getPluginManager().registerEvents(new InteractHubListener(), this);
         Bukkit.getPluginManager().registerEvents(new SpectatorInventoryMenuClickListener(), this);
 
 
