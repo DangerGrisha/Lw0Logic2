@@ -8,6 +8,7 @@ public class MapDefinition {
     public final int minPlayers;
     public final int maxPlayers;
     public final boolean enabled;
+    public final LobbySpawnSettings lobbySpawn;
 
     public final BorderSettings border;
     public final SpawnSettings spawn;
@@ -16,6 +17,12 @@ public class MapDefinition {
     public MapDefinition(String id, String displayName, String worldName, String templateWorld,
                          int minPlayers, int maxPlayers, boolean enabled,
                          BorderSettings border, SpawnSettings spawn, MobSettings mobs) {
+        this(id, displayName, worldName, templateWorld, minPlayers, maxPlayers, enabled, null, border, spawn, mobs);
+    }
+
+    public MapDefinition(String id, String displayName, String worldName, String templateWorld,
+                         int minPlayers, int maxPlayers, boolean enabled, LobbySpawnSettings lobbySpawn,
+                         BorderSettings border, SpawnSettings spawn, MobSettings mobs) {
         this.id = id;
         this.displayName = displayName;
         this.worldName = worldName;
@@ -23,9 +30,25 @@ public class MapDefinition {
         this.minPlayers = minPlayers;
         this.maxPlayers = maxPlayers;
         this.enabled = enabled;
+        this.lobbySpawn = lobbySpawn;
         this.border = border;
         this.spawn = spawn;
         this.mobs = mobs;
+    }
+
+    public static class LobbySpawnSettings {
+        public final String world;
+        public final double x, y, z;
+        public final float yaw, pitch;
+
+        public LobbySpawnSettings(String world, double x, double y, double z, float yaw, float pitch) {
+            this.world = world;
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.yaw = yaw;
+            this.pitch = pitch;
+        }
     }
 
     public static class BorderSettings {
