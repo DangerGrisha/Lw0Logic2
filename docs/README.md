@@ -53,6 +53,10 @@ LwLogic2 is a Paper 1.21 plugin that runs multi-world LastWar-style matches with
 9. On deaths, win condition checks for last alive team.
 10. Match end sends players to lobby and resets world from template.
 
+Notes:
+- Queue minimum is map-specific (`minPlayers` in `maps.yml`).
+- Lobby transitions can use map-configured `lobbySpawn` with fallback to target world spawn.
+
 ## Commands
 - `/endgame`
   - Player: ends match in current world.
