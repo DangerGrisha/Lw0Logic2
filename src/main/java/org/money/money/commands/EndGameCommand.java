@@ -28,7 +28,7 @@ public class EndGameCommand implements CommandExecutor {
             }
 
             sender.sendMessage("Forcing end game in " + worldName);
-            MatchOrchestrator.endMatch(worldName);
+            MatchOrchestrator.endMatch(worldName, true);
             return true;
         }
 
@@ -37,7 +37,7 @@ public class EndGameCommand implements CommandExecutor {
         p.sendMessage("§eForcing end game in §f" + worldName);
 
         Main.getInstance().getLogger().info("[Command] /endgame by " + p.getName() + " in " + worldName);
-        MatchOrchestrator.endMatch(worldName);
+        MatchOrchestrator.endMatch(worldName, true);
         return true;
     }
 }
