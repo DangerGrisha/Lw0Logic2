@@ -13,12 +13,12 @@ import java.util.Set;
 
 public class ClassItemManager {
     private static final String[] ORDERED_CLASSES = {
-            "LadyNagant","Saske","Hutao","Ganyu","Dio","Naruto","BurgerMaster","Uraraka","AirWalker"
+            "LadyNagant","Saske","Hutao","Ganyu","Dio","Naruto","BurgerMaster","Uraraka","AirWalker","LightSaber","DarkSaber"
     };
 
     private static final Set<String> ALL_CLASS_TAGS = new LinkedHashSet<>(Arrays.asList(
             "LadyNagant","LadyNagan", // алиас
-            "Saske","Hutao","Ganyu","Dio","Naruto","BurgerMaster","Uraraka","AirWalker"
+            "Saske","Hutao","Ganyu","Dio","Naruto","BurgerMaster","Uraraka","AirWalker","LightSaber","DarkSaber"
     ));
 
     public static void stripAllClassTags(Player p) {
@@ -68,6 +68,8 @@ public class ClassItemManager {
             case "BurgerMaster" -> assignBurgerMaster(player);
             case "Uraraka"    -> assignUraraka(player);
             case "AirWalker"    -> assignAirWalker(player);
+            case "LightSaber"    -> assignLightSaber(player);
+            case "DarkSaber"    -> assignDarkSaber(player);
             default -> {
                 player.getInventory().addItem(new ItemStack(Material.STICK));
             }
@@ -131,8 +133,14 @@ public class ClassItemManager {
 
     private static void assignLadyNagant(Player player) {
         String name = player.getName();
+
+        cmd("kitgive LadyNagan sniper " + name);
+        cmd("kitgive LadyNagan trap " + name + " 3");
+        cmd("kitgive LadyNagan fly " + name);
+        cmd("kitgive LadyNagan explosion " + name);
+        cmd("kitgive LadyNagan ult " + name);
+
         player.addScoreboardTag("LadyNagan");
-        cmd("giveladynagan " + name);
         cmd("attribute " + name + " minecraft:armor base set 25");
         defaultStaffGive(player);
         cmd("skin set zelthew " + name);
@@ -140,7 +148,12 @@ public class ClassItemManager {
 
     private static void assignSaske(Player player) {
         String name = player.getName();
-        cmd("givesaske " + name);
+        cmd("kitgive Saske katana " + name);
+        cmd("kitgive Saske shuriken " + name + " 3");
+        cmd("kitgive Saske chidori " + name);
+        cmd("kitgive Saske body " + name);
+        cmd("kitgive Saske attraction " + name);
+
         cmd("attribute " + name + " minecraft:armor base set 25");
         defaultStaffGive(player);
         cmd("skin set Sasuke0 " + name);
@@ -255,6 +268,40 @@ public class ClassItemManager {
 
         // скин
         cmd("skin set Jak6464 " + name);
+
+        player.updateInventory();
+    }
+    private static void assignLightSaber(Player player) {
+        String name = player.getName();
+
+        // твои существующие киты/атрибуты
+        cmd("kitgive Saber excalibur " + name);
+        cmd("kitgive Saber soultrades " + name);
+        cmd("kitgive Saber ult " + name);
+        cmd("attribute " + name + " minecraft:armor base set 25");
+
+        // стандартная палка/шмот (как у тебя было)
+        defaultStaffGive(player);
+
+        // скин
+        cmd("skin set ikerap " + name);
+
+        player.updateInventory();
+    }
+    private static void assignDarkSaber(Player player) {
+        String name = player.getName();
+
+        // твои существующие киты/атри  буты
+        cmd("kitgive SaberD excaliburd " + name);
+        cmd("kitgive Saber soultrades " + name);
+        cmd("kitgive SaberD ult " + name);
+        cmd("attribute " + name + " minecraft:armor base set 25");
+
+        // стандартная палка/шмот (как у тебя было)
+        defaultStaffGive(player);
+
+        // скин
+        cmd("skin set Tudulon " + name);
 
         player.updateInventory();
     }

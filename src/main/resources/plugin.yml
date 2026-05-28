@@ -2,6 +2,7 @@ name: LwLogic2
 main: org.money.money.Main
 version: 1.0
 api-version: 1.21
+softdepend: [Citizens]
 
 commands:
   endgame:
@@ -12,9 +13,56 @@ commands:
     description: Teleport to hub lobby
     usage: /hub
     permission: lwlogic2.hub
+  development:
+    description: Toggle development mode, dev combat, or return to lobby
+    usage: /development dev|pvp|lob
+    permission: lwlogic2.development
+  dev:
+    description: Enable dev mode and teleport to the dev world
+    usage: /dev
+    permission: lwlogic2.dev
+  classes:
+    description: Browse all classes and their abilities (viewer)
+    usage: /classes
+    aliases: [classlist, kits]
+  cases:
+    description: Open the Class Vault (class cases)
+    usage: /cases
+    aliases: [case, classcase]
+  admincase:
+    description: (admin) unlock a class or reset a player's unlocks
+    usage: /admincase unlock <player> <class> | reset <player>
+    permission: lastwar.admin
+  level:
+    description: Open the account level rewards menu
+    usage: /level
+  profile:
+    description: View your or another player's profile
+    usage: /profile [player]
+  friend:
+    description: Manage friends
+    usage: /friend add|accept|deny|remove|list|requests [player]
+  adminxp:
+    description: (admin) give XP to a player
+    usage: /adminxp give <player> <amount>
+    permission: lastwar.admin
+  admincoins:
+    description: (admin) give coins to a player
+    usage: /admincoins give <player> <amount>
+    permission: lastwar.admin
+  adminlevel:
+    description: (admin) set a player's level
+    usage: /adminlevel set <player> <level>
+    permission: lastwar.admin
 
 permissions:
   lwlogic2.endgame:
     default: op
   lwlogic2.hub:
     default: true
+  lwlogic2.development:
+    default: op
+  lwlogic2.dev:
+    default: op
+  lastwar.admin:
+    default: op

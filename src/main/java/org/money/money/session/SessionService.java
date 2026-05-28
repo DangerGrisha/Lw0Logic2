@@ -113,10 +113,13 @@ public class SessionService {
         switch (state) {
             case LOBBY -> {
                 p.setGameMode(GameMode.ADVENTURE);
+                p.setAllowFlight(true); // enables the hub double-jump (see DoubleJumpListener)
                 p.getInventory().clear();
                 OpsLog.info("session_state", safeWorldName(p), p.getName(), null, "state=LOBBY inventory prepared");
                 //LobbyItems.giveTo(p); // <-- your existing class
-                p.getInventory().setItem(0, new org.bukkit.inventory.ItemStack(org.bukkit.Material.COMPASS));
+                p.getInventory().setItem(0, org.money.money.items.PlayCompassItem.create());
+                p.getInventory().setItem(4, org.money.money.items.ProfileItem.create()); // middle hotbar slot
+                p.getInventory().setItem(6, org.money.money.items.CaseEnderChestItem.create());
             }
             case WAITING -> {
                 p.setGameMode(GameMode.ADVENTURE);
@@ -126,6 +129,14 @@ public class SessionService {
             case IN_GAME -> {
                 p.setGameMode(GameMode.SURVIVAL);
                 // Game items/kits are handled elsewhere
+            }
+            case DEVELOPMENT -> {
+                p.setGameMode(GameMode.CREATIVE);
+            }
+            case PVP_ARENA -> {
+                p.setGameMode(GameMode.SURVIVAL);
+                p.getInventory().clear();
+                // Fighting kit is handed out by PvpArenaService right after the state is applied.
             }
         }
         p.updateInventory();

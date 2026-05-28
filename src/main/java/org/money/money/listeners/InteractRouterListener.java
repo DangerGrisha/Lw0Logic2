@@ -5,10 +5,13 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.money.money.Main;
+import org.money.money.gui.PlayMenuGui;
 import org.money.money.gui.ServerSelectionGUI;
+import org.money.money.items.PlayCompassItem;
 import org.money.money.session.HubService;
 import org.money.money.session.SessionService;
 
@@ -22,6 +25,16 @@ public class InteractRouterListener implements Listener {
         Player p = e.getPlayer();
         ItemStack it = e.getItem();
         if (it == null) return;
+
+        // Lobby "Play" compass (PDC-identified) opens the Play menu on right-click.
+        // Handled before the generic COMPASS rule so it never opens the old server menu.
+        if (PlayCompassItem.isPlayCompass(it)) {
+            e.setCancelled(true);
+            if (e.getAction() == Action.RIGHT_CLICK_AIR || e.getAction() == Action.RIGHT_CLICK_BLOCK) {
+                PlayMenuGui.open(p);
+            }
+            return;
+        }
 
         InteractionRoutingRules.ItemKey itemKey = switch (it.getType()) {
             case COMPASS -> InteractionRoutingRules.ItemKey.COMPASS;

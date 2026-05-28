@@ -31,6 +31,15 @@ public class OnDeathListener implements Listener {
         // если это не игровой мир — игнор
         if (Main.getInstance().getMapRegistry().byWorld(worldName) == null) return;
 
+        // stats: count death (+ kill for the killer) — matches only
+        org.money.money.stats.StatsService.get().addDeath(p.getUniqueId());
+        org.money.money.stats.StatsService.get().noteName(p.getUniqueId(), p.getName());
+        Player killer = p.getKiller();
+        if (killer != null && !killer.getUniqueId().equals(p.getUniqueId())) {
+            org.money.money.stats.StatsService.get().addKill(killer.getUniqueId());
+            org.money.money.stats.StatsService.get().noteName(killer.getUniqueId(), killer.getName());
+        }
+
         // через 2 тика, чтобы мир успел обновить состояния
         Bukkit.getScheduler().runTaskLater(Main.getInstance(),
                 () -> WinCheckService.checkLastTeamAlive(worldName),

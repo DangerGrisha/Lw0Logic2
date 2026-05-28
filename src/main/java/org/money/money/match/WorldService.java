@@ -83,6 +83,11 @@ public final class WorldService {
                     // 4) clone from template
                     cmd("mv clone " + templateWorld + " " + worldName);
 
+                    // 4.5) drop the cloned identity files so the clone gets a FRESH unique UID.
+                    //      Otherwise it inherits the template's uid.dat and Bukkit refuses to load it
+                    //      ("duplicate of another world / Error trying to load world").
+                    clearWorldIdentity(worldName);
+
                     // 5) import + load
                     cmd("mv import " + worldName + " normal");
                     cmd("mv load " + worldName);
@@ -114,6 +119,24 @@ public final class WorldService {
         }.runTask(Main.getInstance());
 
 
+    }
+
+    /**
+     * Deletes a freshly cloned world's identity files (uid.dat, session.lock) so Bukkit assigns a
+     * new unique UID on load instead of treating it as a duplicate of the template world.
+     */
+    private static void clearWorldIdentity(String worldName) {
+        try {
+            java.io.File dir = new java.io.File(Bukkit.getWorldContainer(), worldName);
+            java.io.File uid = new java.io.File(dir, "uid.dat");
+            java.io.File lock = new java.io.File(dir, "session.lock");
+            if (uid.exists()) {
+                OpsLog.info("world_reset", worldName, null, null, "delete uid.dat ok=" + uid.delete());
+            }
+            if (lock.exists()) lock.delete();
+        } catch (Exception e) {
+            OpsLog.warn("world_reset", worldName, null, "uid_cleanup_failed", String.valueOf(e.getMessage()));
+        }
     }
 
     private static void failReset(String worldName, String reason) {

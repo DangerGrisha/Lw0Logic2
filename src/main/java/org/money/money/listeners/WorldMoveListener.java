@@ -13,6 +13,11 @@ public class WorldMoveListener implements Listener {
     public void onWorldChange(PlayerChangedWorldEvent e) {
         var p = e.getPlayer();
 
+        // Devs: combat (and game mode) auto-on in the dev world, off elsewhere unless manually toggled
+        if (SessionService.get().getState(p) == PlayerState.DEVELOPMENT) {
+            org.money.money.session.DevCombat.syncGameMode(p);
+        }
+
         // If player is in WAITING state, re-check countdown in new world
         if (SessionService.get().getState(p) == PlayerState.WAITING) {
             QueueService.tryStartCountdown(p.getWorld().getName());

@@ -9,8 +9,8 @@ class HubCoordinatesTest {
     @Test
     void hasExpectedLobbyCoordinates() {
         assertEquals("world", HubCoordinates.WORLD);
-        assertEquals(106.0, HubCoordinates.X);
-        assertEquals(75.0, HubCoordinates.Y);
-        assertEquals(-185.0, HubCoordinates.Z);
+        assertEquals(258.0, HubCoordinates.X);
+        assertEquals(47.0, HubCoordinates.Y);
+        assertEquals(-154.0, HubCoordinates.Z);
     }
 }

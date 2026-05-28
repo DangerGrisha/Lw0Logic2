@@ -9,6 +9,7 @@ import org.money.money.Main;
 import org.money.money.config.MapDefinition;
 import org.money.money.match.WorldService;
 import org.money.money.session.ClassItemManager;
+import org.money.money.session.HubService;
 import org.money.money.session.PlayerState;
 import org.money.money.session.SessionService;
 import org.money.money.world.MatchWorld;
@@ -43,9 +44,10 @@ public final class MatchOrchestrator {
         MatchWorld mw = MatchWorldService.getOrCreate(worldName);
         mw.setState(WorldState.RUNNING);
 
-        // move players to IN_GAME
+        // move players to IN_GAME + record them as match participants (for win/loss stats)
         for (Player p : w.getPlayers()) {
             SessionService.get().setState(p, PlayerState.IN_GAME);
+            org.money.money.stats.StatsService.get().addParticipant(worldName, p.getUniqueId());
         }
 
         // ✅ teleport + freeze 5 seconds
@@ -118,8 +120,8 @@ public final class MatchOrchestrator {
         World w = Bukkit.getWorld(worldName);
         if (w != null) {
             for (Player p : w.getPlayers()) {
-                // send back to lobby + give lobby items via SessionService
-                SessionService.get().setState(p, PlayerState.LOBBY, "world");
+                // send back to fixed hub location + apply lobby rules
+                HubService.sendToHub(p);
                 ClassSelectionService.clearPlayer(p.getUniqueId());
             }
         }
@@ -128,6 +130,9 @@ public final class MatchOrchestrator {
         MatchTimer.stop(worldName);
 
         Bukkit.broadcastMessage("§e[Match] Ended in " + worldName + ". Restarting world...");
+
+        // refresh stat leaderboards now that the match result is recorded
+        org.money.money.stats.StatHologramService.refresh();
 
         // reset world to template
         WorldService.resetWorld(worldName);

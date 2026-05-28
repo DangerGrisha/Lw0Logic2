@@ -61,11 +61,14 @@ public final class WinCheckService {
         endingWorlds.add(worldName);
         OpsLog.info("win_check", worldName, null, null, "winner detected, celebration started");
 
-        Bukkit.broadcastMessage(winner.chat.toString() + "§l" + winner.id + " §aWINS! §7(ending in 10s)");
+        // stats: award win/loss/match to participants
+        org.money.money.stats.StatsService.get().recordMatchResult(worldName, winner);
 
-        // 10 seconds, fireworks every 0.5 sec (20 ticks = 1 sec)
+        Bukkit.broadcastMessage(winner.chat.toString() + "§l" + winner.id + " §aWINS! §7(ending in 5s)");
+
+        // 5 seconds, fireworks every 1 sec (20 ticks = 1 sec)
         new BukkitRunnable() {
-            int ticksLeft = 10 * 2; // 10s, each run every 10 ticks
+            int ticksLeft = 5; // 5s, each run every 20 ticks
 
             @Override public void run() {
                 World ww = Bukkit.getWorld(worldName);
@@ -91,12 +94,10 @@ public final class WinCheckService {
                     if (t != winner) continue;
 
                     Location c = p.getLocation().clone();
-                    for (int i = 0; i < 3; i++) {
-                        spawnCelebrationFireworkAround(c, 2.0, 5.0);
-                    }
+                    spawnCelebrationFireworkAround(c, 2.0, 5.0);
                 }
             }
-        }.runTaskTimer(Main.getInstance(), 0L, 30L);
+        }.runTaskTimer(Main.getInstance(), 0L, 20L);
     }
 
     private static final Random rnd = new Random();

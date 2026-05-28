@@ -17,9 +17,13 @@ This means startup can be world-management heavy and depends on Multiverse comma
 5. `mv confirm`
 6. `mv remove <world>`
 7. `mv clone <templateWorld> <world>`
-8. `mv import <world> normal`
-9. `mv load <world>`
-10. delayed post-load check, unmark restarting, set state available, refresh GUI
+8. **delete the cloned world's `uid.dat` + `session.lock`** (`clearWorldIdentity`)
+   so the clone gets a fresh unique UID — otherwise it inherits the template's
+   UID and Bukkit refuses to load it ("duplicate of another world / Error
+   trying to load world"). Added 2026-05-27.
+9. `mv import <world> normal`
+10. `mv load <world>`
+11. delayed post-load check, unmark restarting, set state available, refresh GUI
 
 ## Match Control
 - force end:

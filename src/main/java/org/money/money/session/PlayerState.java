@@ -9,5 +9,7 @@ public enum PlayerState {
     LOBBY,
     WAITING,
     IN_GAME,
-    SPECTATOR
+    SPECTATOR,
+    DEVELOPMENT,
+    PVP_ARENA
 }

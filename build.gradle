@@ -18,6 +18,10 @@ dependencies {
     compileOnly "net.kyori:adventure-api"
     compileOnly "net.kyori:adventure-text-serializer-plain"
 
+    // Citizens (NPCs) — provided by the server at runtime. Matched by glob so a version bump
+    // of the server jar (e.g. 2.0.37 -> 2.0.39) doesn't break the build.
+    compileOnly fileTree(dir: "/Users/admin/Desktop/Lw0Coding/LastWar0/plugins", include: "Citizens-*.jar")
+
     testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
 }
 
@@ -27,4 +31,16 @@ java {
 
 test {
     useJUnitPlatform()
+}
+
+// Auto-deploy: copy the freshly built plugin jar into the test server's plugins folder on every build.
+def serverPluginsDir = file("/Users/admin/Desktop/Lw0Coding/LastWar0/plugins")
+
+tasks.register('copyToServer', Copy) {
+    from tasks.named('jar')
+    into serverPluginsDir
+}
+
+tasks.named('jar') {
+    finalizedBy 'copyToServer'
 }

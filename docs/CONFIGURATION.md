@@ -1,13 +1,34 @@
 # Configuration
 
+> Today-only changes (2026-05-27): consolidated in
+> [`SESSION_2026-05-27.md`](SESSION_2026-05-27.md). This file is the long-term
+> reference for `plugin.yml` / `maps.yml` / `config.yml`.
+
 ## `plugin.yml`
 - `name`: `LwLogic2`
 - `main`: `org.money.money.Main`
 - `api-version`: `1.21`
-- command:
-  - `endgame`
-- permission:
-  - `lwlogic2.endgame` (default: op)
+- `softdepend`: `[Citizens]` (lobby NPC is optional).
+- commands (current set — details in the session changelog):
+  - `endgame`, `hub`, `development`, `dev`,
+  - `level`, `profile`, `friend`,
+  - `classes` (aliases `classlist`, `kits`),
+  - `cases` (aliases `case`, `classcase`),
+  - admin (perm `lastwar.admin`): `adminxp`, `admincoins`, `adminlevel`, `admincase`.
+- permissions:
+  - `lwlogic2.endgame` / `lwlogic2.hub` / `lwlogic2.development` / `lwlogic2.dev` (default `op`)
+  - `lastwar.admin` (default `op`) — used by all admin test commands.
+
+## `config.yml` (created on first run via `saveDefaultConfig()`)
+```yaml
+class-cases:
+  enabled: true
+  class-case:
+    price: 5000
+    duplicate-compensation: {COMMON: 500, RARE: 1000, EPIC: 2000, LEGENDARY: 5000}
+    rarity-weights:        {COMMON: 55,  RARE: 30,   EPIC: 12,   LEGENDARY: 3}
+```
+Read live by `cases.ClassCaseConfig`; missing keys fall back to these defaults.
 
 ## `maps.yml`
 Root key: `maps` (list).

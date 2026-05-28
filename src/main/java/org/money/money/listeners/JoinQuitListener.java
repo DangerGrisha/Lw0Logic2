@@ -20,6 +20,12 @@ public class JoinQuitListener implements Listener {
     public void onJoin(PlayerJoinEvent e) {
         Player p = e.getPlayer();
 
+        // load account profile (level/coins/friends/...)
+        org.money.money.profile.ProfileManager.get().onJoin(p);
+
+        // remember name for stat leaderboards
+        org.money.money.stats.StatsService.get().noteName(p.getUniqueId(), p.getName());
+
         // Force to lobby world "world"
         Bukkit.getScheduler().runTaskLater(
                 Main.getInstance(),
@@ -30,6 +36,8 @@ public class JoinQuitListener implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
+        org.money.money.profile.ProfileManager.get().onQuit(e.getPlayer().getUniqueId());
+        org.money.money.session.DevCombat.clearManual(e.getPlayer().getUniqueId());
         SessionService.get().clearSession(e.getPlayer().getUniqueId());
     }
 }

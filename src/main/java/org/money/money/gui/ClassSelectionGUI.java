@@ -23,7 +23,7 @@ public class ClassSelectionGUI {
 
     // fixed order
     public static final String[] ORDER = {
-            "LadyNagant","Saske","Hutao","Ganyu","Dio","Naruto","BurgerMaster","Uraraka","AirWalker"
+            "LadyNagant","Saske","Hutao","Ganyu","Dio","Naruto","BurgerMaster","Uraraka","AirWalker","LightSaber","DarkSaber"
     };
 
     // icons (all red dye)
